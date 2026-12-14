@@ -77,7 +77,6 @@ button {
 
 .logo-dot {
     color: var(--accent);
-    margin-left: -9px;
 }
 
 .nav-links {
@@ -502,6 +501,11 @@ button {
     gap: 20px;
 
     border-top: 1px solid var(--border);
+}
+
+#passage {
+    max-height: 250px;
+    overflow-y: auto;
 }
 
 .footer p,
