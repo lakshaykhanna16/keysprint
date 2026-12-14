@@ -38,6 +38,7 @@ function countCorrectCharacters() {
             correctCount++;
         }
     }
+
     return correctCount;
 }
 
@@ -45,11 +46,12 @@ function countCorrectCharacters() {
 // Calculate typing accuracy
 function calculateAccuracy() {
     const totalTypedCharacters = typingInput.value.length;
+
     // Avoid division by zero
     if (totalTypedCharacters === 0) {
         return 0;
     }
-   
+
     return (countCorrectCharacters() / totalTypedCharacters) * 100;
 }
 
@@ -76,9 +78,7 @@ function calculateWPM() {
 }
 
 
-
 function updatePassageHighlight() {
-
     const typedText = typingInput.value;
 
     const originalCharacters = originalPassage.split("");
@@ -98,13 +98,14 @@ function updatePassageHighlight() {
                 span.classList.add("incorrect");
             }
         }
+
         return span;
     });
 
-    // Check if users types extra characters
+    // Check if user types extra characters
     if (typedText.length > originalPassage.length) {
 
-        // Extract only the extra characters 
+        // Extract only the extra characters
         const extraCharacters = typedText.slice(originalPassage.length);
 
         for (const character of extraCharacters) {
@@ -120,7 +121,13 @@ function updatePassageHighlight() {
 
     // Replace content inside passageText with new span elements
     passageText.replaceChildren(...highlightedCharacters);
+    const currentCharacter = passageText.children[typedText.length - 1];
+
+    if (currentCharacter) {
+        currentCharacter.scrollIntoView({ block: "nearest" });
+    }
 }
+
 
 // Display the results
 function renderResults() {
@@ -137,6 +144,7 @@ function renderResults() {
     wpm.textContent = finalWPM.toFixed(1);
 }
 
+
 // Start countdown
 function startTimer() {
     if (testStarted) {
@@ -144,6 +152,7 @@ function startTimer() {
     }
 
     testStarted = true;
+
     // Record the time when the test starts
     startTime = Date.now();
     passageStatus.textContent = "Started";
@@ -158,6 +167,7 @@ function startTimer() {
     }, 1000);
 }
 
+
 // End the test
 function endTest() {
     clearInterval(intervalId);
@@ -171,6 +181,7 @@ function endTest() {
 
     renderResults();
 }
+
 
 // Reset the test
 function resetTimer() {
@@ -194,10 +205,25 @@ function resetTimer() {
     wpm.textContent = "--";
 }
 
+
+// Update the active duration button
+function updateActiveDuration(newDuration) {
+
+    // Remove active class from all duration buttons
+    durations.forEach((button) => {
+        button.classList.remove("active");
+    });
+
+    // Add active class to the selected button
+    newDuration.classList.add("active");
+}
+
+
 // Load a random passage from Flask API
 async function loadPassage() {
     try {
-        const response = await fetch("/api/passages/random");
+
+        const response = await fetch(`/api/passages/random?duration=${selectedDuration}`);
 
         if (!response.ok) {
             throw new Error("Failed to fetch passage");
@@ -217,20 +243,27 @@ async function loadPassage() {
     }
 }
 
+
 // Start a new passage
 newPassageBtn.addEventListener("click", loadPassage);
+
 
 // Select test duration
 durations.forEach((duration) => {
     duration.addEventListener("click", () => {
+
         selectedDuration = Number(duration.dataset.duration);
-        resetTimer();
-        renderResults();
+
+        updateActiveDuration(duration);
+
+        loadPassage();
     });
 });
 
+
 // Restart button
 restartBtn.addEventListener("click", resetTimer);
+
 
 // Detect typing
 typingInput.addEventListener("input", () => {

@@ -15,10 +15,17 @@ def home():
 def test():
     return render_template("test.html")
 
+
 @app.route("/api/passages/random")
 def random_passage():
-    passage = random.choice(passages)
+    duration = request.args.get("duration", default=30, type=int)
 
+    if duration not in passages:
+        return jsonify({"error": "Invalid duration"}), 400
+
+    passage = random.choice(passages[duration]).split()
+
+    passage = " ".join(passage)
     return jsonify({"passage": passage})
 
 
