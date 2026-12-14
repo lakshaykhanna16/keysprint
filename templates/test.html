@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Typing Test — KeySprint{% endblock %}
+
+{% block page_styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/test.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="test-page">
+
+    <div class="test-heading">
+        <span class="eyebrow">TIME TO PRACTISE</span>
+        <h1>Find your <span class="highlight">rhythm.</span></h1>
+        <p>Take a breath, relax your fingers, and start typing.</p>
+    </div>
+
+    <div class="test-container">
+
+        <div class="test-toolbar">
+
+            <div class="test-mode">
+                <span class="toolbar-label">DURATION</span>
+
+                <div class="duration-options">
+                    <button class="duration-option active" data-duration="30">
+                        30s
+                    </button>
+
+                    <button class="duration-option" data-duration="60">
+                        60s
+                    </button>
+
+                    <button class="duration-option" data-duration="120">
+                        120s
+                    </button>
+                </div>
+            </div>
+
+            <div class="timer-container">
+                <span class="toolbar-label">TIME LEFT</span>
+                <div id="timer" class="timer">30</div>
+            </div>
+
+        </div>
+
+        <div class="typing-area">
+
+            <div class="passage-header">
+                <span>TYPE THE TEXT BELOW</span>
+                <span class="passage-status">Waiting to start</span>
+            </div>
+
+            <div id="passage" class="passage">
+                The secret of getting ahead is getting started.
+                Every small step you take today brings you closer
+                to the person you want to become tomorrow.
+            </div>
+
+            <textarea
+                id="typing-input"
+                class="typing-input"
+                placeholder="Click here and start typing..."
+                spellcheck="false"
+                autocomplete="off"
+                autocapitalize="off"
+                disabled
+            ></textarea>
+
+            <div class="typing-hint">
+                Your test will begin when you start typing.
+            </div>
+
+        </div>
+
+        <div class="test-actions">
+            <button id="restart-btn" class="secondary-button">
+                ↻ Restart
+            </button>
+
+            <button id="new-passage-btn" class="primary-button">
+                New passage →
+            </button>
+        </div>
+
+        <div class="results-grid">
+
+            <div class="result-card">
+                <span class="result-label">WORDS PER MINUTE</span>
+                <div id="wpm" class="result-value">--</div>
+            </div>
+
+            <div class="result-card">
+                <span class="result-label">ACCURACY</span>
+                <div id="accuracy" class="result-value">--%</div>
+            </div>
+
+            <div class="result-card">
+                <span class="result-label">CHARACTERS</span>
+                <div id="characters" class="result-value">0</div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}KeySprint{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    {% block page_styles %}{% endblock %}
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="{{ url_for('home') }}" class="logo">
+            <img
+                src="{{ url_for('static', filename='images/keysprint-logo.png') }}"
+                alt="KeySprint"
+                class="logo-icon"
+            >
+            <span>keysprint<span class="logo-dot">.</span></span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('test') }}">Typing Test</a>
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+        </nav>
+
+        <a href="{{ url_for('test') }}" class="nav-button">
+            Start typing <span>↗</span>
+        </a>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <a href="{{ url_for('home') }}" class="logo">
+            <img
+                src="{{ url_for('static', filename='images/keysprint-logo.png') }}"
+                alt="KeySprint"
+                class="logo-icon"
+            >
+            <span>keysprint<span class="logo-dot">.</span></span>
+        </a>
+
+        <p>Made for the love of getting better.</p>
+
+        <span class="footer-copy">© 2026 KeySprint</span>
+    </footer>
+
+</body>
+</html>

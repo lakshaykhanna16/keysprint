@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}KeySprint — Find Your Typing Rhythm{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            <span class="status-dot"></span>
+            YOUR DAILY TYPING PRACTICE
+        </div>
+
+        <h1>
+            Less hesitation.<br>
+            <span class="highlight">More flow.</span>
+        </h1>
+
+        <p class="hero-description">
+            A little practice goes a long way.
+            Test your typing speed, improve your accuracy,
+            and find your rhythm — one word at a time.
+        </p>
+
+        <div class="hero-actions">
+            <a href="{{ url_for('test') }}" class="primary-button">
+                Take a typing test <span>→</span>
+            </a>
+
+            <a href="{{ url_for('about') }}" class="secondary-button">
+                Learn more
+            </a>
+        </div>
+
+        <div class="hero-note">
+            <span>⌨</span>
+            No sign-up. No distractions. Just you and the keyboard.
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+        <div class="typing-card">
+
+            <div class="typing-card-top">
+                <span class="card-label">A LITTLE PREVIEW</span>
+                <span class="live-indicator">● LIVE</span>
+            </div>
+
+            <div class="preview-text">
+                The quick brown fox jumps over the lazy dog.
+                <span class="cursor"></span>
+            </div>
+
+            <div class="preview-divider"></div>
+
+            <div class="preview-stats">
+                <div>
+                    <span class="stat-value">--</span>
+                    <span class="stat-label">WPM</span>
+                </div>
+
+                <div>
+                    <span class="stat-value">--%</span>
+                    <span class="stat-label">ACCURACY</span>
+                </div>
+
+                <div>
+                    <span class="stat-value">30s</span>
+                    <span class="stat-label">DURATION</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="floating-note note-one">
+            <span>↗</span> Build your speed
+        </div>
+
+        <div class="floating-note note-two">
+            <span>✓</span> Stay accurate
+        </div>
+    </div>
+</section>
+
+<section class="features-section">
+
+    <div class="section-heading">
+        <span class="eyebrow">THE IDEA IS SIMPLE</span>
+        <h2>Small practice. Real progress.</h2>
+        <p>Everything you need to become a more confident typist.</p>
+    </div>
+
+    <div class="feature-grid">
+
+        <article class="feature-card">
+            <div class="feature-icon">⌨</div>
+            <h3>Test your speed</h3>
+            <p>
+                Find out how many words you can type per minute.
+                Every test gives you a fresh challenge.
+            </p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">◎</div>
+            <h3>Improve accuracy</h3>
+            <p>
+                Speed means little without accuracy.
+                Pay attention to every character you type.
+            </p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">↗</div>
+            <h3>Keep improving</h3>
+            <p>
+                Practise regularly, learn your rhythm,
+                and gradually push your personal best.
+            </p>
+        </article>
+
+    </div>
+
+</section>
+
+<section class="bottom-cta">
+    <span class="eyebrow">READY WHEN YOU ARE</span>
+    <h2>Your keyboard is waiting.</h2>
+    <a href="{{ url_for('test') }}" class="primary-button">
+        Start your first test →
+    </a>
+</section>
+
+{% endblock %}

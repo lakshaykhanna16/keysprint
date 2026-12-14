@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}About — KeySprint{% endblock %}
+
+{% block page_styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/about.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="simple-page">
+
+    <span class="eyebrow">A LITTLE ABOUT US</span>
+
+    <h1>Better typing starts with <span class="highlight">practice.</span></h1>
+
+    <p class="simple-description">
+        KeySprint is a simple typing practice tool built around
+        one idea: getting better doesn't have to be complicated.
+    </p>
+
+    <div class="about-card">
+        <h2>Why KeySprint?</h2>
+
+        <p>
+            Whether you're a student, a developer, a writer,
+            or someone who simply spends a lot of time at a keyboard,
+            typing comfortably is a useful skill.
+        </p>
+
+        <p>
+            We want to make practising that skill simple.
+            No complicated setup, no unnecessary distractions.
+            Just a place to test yourself and improve.
+        </p>
+    </div>
+
+</section>
+
+{% endblock %}
