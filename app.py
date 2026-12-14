@@ -1,15 +1,9 @@
-from flask import Flask, render_template, jsonify
+from flask import Flask, render_template, jsonify, request
 import random
 
-app = Flask(__name__)
+from passage_data import passages
 
-passages = [
-    "The secret of getting ahead is getting started.",
-    "Success is the sum of small efforts repeated every day.",
-    "Focus on progress rather than perfection.",
-    "Great things are done by a series of small things brought together.",
-    "Believe you can and you are halfway there."
-]
+app = Flask(__name__)
 
 
 @app.route("/")
@@ -21,10 +15,17 @@ def home():
 def test():
     return render_template("test.html")
 
+
 @app.route("/api/passages/random")
 def random_passage():
-    passage = random.choice(passages)
+    duration = request.args.get("duration", default=30, type=int)
 
+    if duration not in passages:
+        return jsonify({"error": "Invalid duration"}), 400
+
+    passage = random.choice(passages[duration]).split()
+
+    passage = " ".join(passage)
     return jsonify({"passage": passage})
 
 
