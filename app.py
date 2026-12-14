@@ -1,15 +1,9 @@
-from flask import Flask, render_template, jsonify
+from flask import Flask, render_template, jsonify, request
 import random
 
-app = Flask(__name__)
+from passage_data import passages
 
-passages = [
-    "The secret of getting ahead is getting started.",
-    "Success is the sum of small efforts repeated every day.",
-    "Focus on progress rather than perfection.",
-    "Great things are done by a series of small things brought together.",
-    "Believe you can and you are halfway there."
-]
+app = Flask(__name__)
 
 
 @app.route("/")
