@@ -510,6 +510,14 @@ button {
     font-size: 11px;
 }
 
+.correct {
+    color: #a3e635;
+}
+
+.incorrect {
+    color: #ef4444;
+}
+
 /* RESPONSIVE DESIGN */
 
 @media (max-width: 800px) {
