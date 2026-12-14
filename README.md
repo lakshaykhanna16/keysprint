@@ -1,8 +1,9 @@
+
 # KeySprint ⌨️
 
 A simple typing speed and accuracy test built to help you practise, find your rhythm, and become a more confident typist.
 
-KeySprint provides a clean, distraction-free space to practise typing and see your speed and accuracy as you type.
+KeySprint provides a clean, distraction-free space to practise typing and track your speed and accuracy as you type.
 
 ## ✨ Features
 
@@ -10,7 +11,8 @@ KeySprint provides a clean, distraction-free space to practise typing and see yo
 - Timed tests with 30-, 60-, and 120-second durations
 - Timer starts when you begin typing
 - Correct and incorrect characters highlighted as you type
-- Random passages, with options to load another passage or restart
+- Random passages selected according to the chosen test duration
+- Options to load another passage or restart the test
 - Responsive interface
 - Simple and distraction-free experience
 
@@ -57,7 +59,21 @@ keysprint/
 
 `styles.css` provides the shared styles and homepage design. The test, about, and 404 pages load their own CSS files for page-specific styles. `test.js` handles the typing test, timer, live results, and passage highlighting.
 
-The typing test gets passages from the Flask endpoint `GET /api/passages/random`, which returns a randomly selected passage as JSON.
+## 🔌 Passage API
+
+The typing test fetches passages from the Flask endpoint:
+
+`GET /api/passages/random?duration=<seconds>`
+
+The `duration` query parameter selects the passage pool for the requested test length:
+
+- `30` — 30-second test
+- `60` — 60-second test
+- `120` — 120-second test
+
+For example, `GET /api/passages/random?duration=60` returns a randomly selected passage from the 60-second pool as JSON.
+
+If the `duration` parameter is omitted, the endpoint defaults to 30 seconds. Unsupported duration values return a `400 Bad Request` response.
 
 ## 🚀 Getting Started
 
@@ -98,7 +114,7 @@ pip install -r requirements.txt
 python app.py
 ```
 
-Open `http://127.0.0.1:5000` in your browser.
+Open [http://127.0.0.1:5000](http://127.0.0.1:5000) in your browser.
 
 ## 🎯 Project Goal
 
